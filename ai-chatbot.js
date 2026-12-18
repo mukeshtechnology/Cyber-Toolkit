@@ -27,10 +27,101 @@ const faqData = [
         answer: "The user selects a cybersecurity tool, enters the required input and clicks the action button. The JavaScript processes the input and displays the result on the website."
     },
 
+
+
+    
+// -----------------------------------------what is caesar cipher--------------------------------------------------
+
+
     {
-        keywords: ["caesar", "caesar cipher"],
-        answer: "Caesar Cipher is a substitution encryption technique. It shifts each alphabet by a fixed number of positions. For example, with a shift of 3, A becomes D and B becomes E."
+    keywords: [
+        "caesar",
+        "what is caesar cipher",
+        "define caesar cipher",
+        "caesar cipher introduction"
+    ],
+    answer: "Caesar Cipher is one of the oldest and simplest encryption techniques used in cryptography. It is a type of substitution cipher in which each letter of the original message is replaced by another letter by shifting a fixed number of positions in the alphabet.\n\nIt was named after Julius Caesar, who used this technique to protect secret military messages.\n\nCaesar Cipher is used to understand the basic concept of encryption and decryption in cybersecurity."
     },
+
+    {
+    keywords: [
+        "how does caesar cipher work",
+        "how to work caesar cipher",
+        "how caesar cipher works",
+        "working of caesar cipher",
+        "working process of caesar cipher"
+    ],
+    answer: "Caesar Cipher works by shifting each letter of the plaintext (original message) by a fixed number of positions.\n\nFor example, if the shift key is 3:\n\nA becomes D.\nB becomes E.\nC becomes F.\nD becomes G.\n\nSimilarly, every letter is shifted three positions forward."
+    },
+
+
+   {
+    keywords: [
+        "example of caesar cipher",
+        "caesar cipher example",
+        "give example of caesar cipher",
+        "caesar cipher working example"
+    ],
+
+    answer: "Example of Caesar Cipher:\n\nOriginal Message (Plaintext): HELLO\nShift Key: 3\nEncrypted Message (Ciphertext): KHOOR\n\nHere, every letter is shifted three positions forward."
+    },
+
+   {
+    keywords: [
+        "features of caesar cipher",
+        "caesar cipher features",
+        "what are the features of caesar cipher"
+    ],
+
+    answer: "Features of Caesar Cipher:\n\n1. It is a simple encryption technique.\n2. It uses a fixed number as a secret key.\n3. It is easy to understand and implement.\n4. It supports encryption and decryption.\n5. It is a substitution-based encryption method.\n6. It can be implemented using programming languages like JavaScript, Python, C and Java."
+   },
+
+
+    {
+    keywords: [
+        "advantages of caesar cipher",
+        "caesar cipher advantages",
+        "benefits of caesar cipher"
+    ],
+
+    answer: "Advantages of Caesar Cipher:\n\n- Easy to implement and use.\n- Requires less computational power.\n- Helps beginners understand cryptography.\n- Useful for learning encryption and decryption.\n- Does not require complex algorithms."
+    },
+
+
+
+    {
+    keywords: [
+        "disadvantages of caesar cipher",
+        "caesar cipher disadvantages",
+        "limitations of caesar cipher"
+    ],
+
+    answer: "Disadvantages of Caesar Cipher:\n\n- It provides very weak security.\n- There are only 25 possible non-zero shift keys.\n- Hackers can easily guess the secret key.\n- It is vulnerable to brute-force attacks.\n- It does not provide modern data security."
+    },
+
+
+
+    {
+    keywords: [
+        "applications of caesar cipher",
+        "caesar cipher applications",
+        "uses of caesar cipher",
+        "where is caesar cipher used"
+    ],
+
+    answer: "Applications of Caesar Cipher:\n\n- Educational purposes.\n- Learning basic cryptography.\n- Understanding encryption and decryption.\n- Simple secret message communication.\n- Demonstrating substitution cipher techniques."
+    },
+
+
+
+    // -----------------------------------------end of  caesar cipher--------------------------------------------------
+
+
+
+
+
+
+
 
     {
         keywords: ["aes", "advanced encryption"],
@@ -139,25 +230,61 @@ function addMessage(message, sender) {
 
 // Find Answer
 
+
+// Find Best Matching Answer
+
 function getBotAnswer(question) {
 
-    const userQuestion = question.toLowerCase();
+    // Convert question into lowercase
+    const userQuestion = question
+        .toLowerCase()
+        .replace(/[^\w\s]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    let bestAnswer = null;
+    let highestScore = 0;
 
     for (const faq of faqData) {
 
-        const matched = faq.keywords.some(keyword =>
-            userQuestion.includes(keyword)
-        );
+        for (const keyword of faq.keywords) {
 
-        if (matched) {
-            return faq.answer;
+            const cleanKeyword = keyword
+                .toLowerCase()
+                .replace(/[^\w\s]/g, "")
+                .replace(/\s+/g, " ")
+                .trim();
+
+            // Exact phrase matching
+            if (
+                userQuestion === cleanKeyword ||
+                userQuestion.includes(cleanKeyword)
+            ) {
+
+                // Give priority to longer keywords
+                const score = cleanKeyword.length;
+
+                if (score > highestScore) {
+
+                    highestScore = score;
+                    bestAnswer = faq.answer;
+
+                }
+
+            }
+
         }
 
+    }
+
+    if (bestAnswer !== null) {
+        return bestAnswer;
     }
 
     return "Sorry, I could not understand your question. Please ask about our project, AES, DES, Caesar Cipher, Steganography, Port Scanner or Phishing Link Checker.";
 
 }
+
 
 
 // Send User Question
