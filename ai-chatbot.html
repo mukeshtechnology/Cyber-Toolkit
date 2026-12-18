@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Smart FAQ Chatbot</title>
+    <link rel="stylesheet" href="ai-chatbot.css">
+</head>
+<body>
+
+    <div class="chatbot-container">
+
+        <div class="chatbot-header">
+            <div>
+                <h2>Cyber AI Assistant</h2>
+                <p>Cybersecurity Toolkit Support</p>
+            </div>
+            <span class="online-status">● Online</span>
+        </div>
+
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="bot-message">
+                Hello! Welcome to Cybersecurity Toolkit.
+                How can I help you today?
+            </div>
+        </div>
+
+        <div class="quick-questions">
+            <button onclick="askQuestion('Hey!')">
+                Hey
+            </button>
+            <button onclick="askQuestion('What is AES?')">
+                AES
+            </button>
+            <button onclick="askQuestion('What is Steganography?')">
+                Steganography
+            </button>
+            <button onclick="askQuestion('What is Port Scanner?')">
+                Port Scanner
+            </button>
+        </div>
+
+        <form id="chatForm">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask your cybersecurity question..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">Send</button>
+        </form>
+
+    </div>
+
+    <script src="ai-chatbot.js"></script>
+
+</body>
+</html>
