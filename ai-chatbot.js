@@ -29,7 +29,7 @@ const faqData = [
 
 
 
-    
+
 // -----------------------------------------what is caesar cipher--------------------------------------------------
 
 
@@ -197,6 +197,11 @@ const faqData = [
 ];
 
 
+// ============================================
+// CYBERSECURITY SMART FAQ CHATBOT
+// ============================================
+
+
 // Get HTML Elements
 
 const chatMessages = document.getElementById("chatMessages");
@@ -204,8 +209,9 @@ const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
 
 
-
-// Display Message
+// ============================================
+// DISPLAY MESSAGE
+// ============================================
 
 function addMessage(message, sender) {
 
@@ -227,15 +233,12 @@ function addMessage(message, sender) {
 }
 
 
-
-// Find Answer
-
-
-// Find Best Matching Answer
+// ============================================
+// FIND BEST MATCHING ANSWER
+// ============================================
 
 function getBotAnswer(question) {
 
-    // Convert question into lowercase
     const userQuestion = question
         .toLowerCase()
         .replace(/[^\w\s]/g, "")
@@ -255,13 +258,11 @@ function getBotAnswer(question) {
                 .replace(/\s+/g, " ")
                 .trim();
 
-            // Exact phrase matching
             if (
                 userQuestion === cleanKeyword ||
                 userQuestion.includes(cleanKeyword)
             ) {
 
-                // Give priority to longer keywords
                 const score = cleanKeyword.length;
 
                 if (score > highestScore) {
@@ -286,8 +287,9 @@ function getBotAnswer(question) {
 }
 
 
-
-// Send User Question
+// ============================================
+// SEND USER QUESTION
+// ============================================
 
 function sendMessage(question) {
 
@@ -309,7 +311,9 @@ function sendMessage(question) {
 }
 
 
-// Form Submit Event
+// ============================================
+// FORM SUBMIT EVENT
+// ============================================
 
 chatForm.addEventListener("submit", function(event) {
 
@@ -326,10 +330,124 @@ chatForm.addEventListener("submit", function(event) {
 });
 
 
-// Quick Question Buttons
+// ============================================
+// QUICK QUESTION BUTTONS
+// ============================================
 
 function askQuestion(question) {
 
     sendMessage(question);
 
 }
+
+
+// ============================================
+// CHATBOT COLOR THEME SELECTOR
+// ============================================
+
+// Get Theme Elements
+
+const themeBtn = document.getElementById("themeBtn");
+const themeOptions = document.getElementById("themeOptions");
+
+const chatbot = document.querySelector(".chatbot-container");
+
+const colorButtons = document.querySelectorAll(".color-option");
+
+
+// Available Themes
+
+const availableThemes = [
+    "blue",
+    "green",
+    "purple",
+    "red",
+    "orange"
+];
+
+
+// Apply Selected Theme
+
+function applyTheme(color) {
+
+    // Check valid theme
+    if (!availableThemes.includes(color)) {
+        color = "blue";
+    }
+
+    // Change chatbot theme
+    chatbot.setAttribute("data-theme", color);
+
+    // Save selected theme
+    localStorage.setItem("chatbotTheme", color);
+
+    // Update selected color indicator
+    colorButtons.forEach(button => {
+
+        button.classList.remove("active");
+
+        if (button.dataset.color === color) {
+            button.classList.add("active");
+        }
+
+    });
+
+}
+
+
+// Open / Close Color Options
+
+themeBtn.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    themeOptions.classList.toggle("show");
+
+});
+
+
+// Select Color
+
+colorButtons.forEach(button => {
+
+    button.addEventListener("click", function(event) {
+
+        event.stopPropagation();
+
+        const selectedColor = this.dataset.color;
+
+        applyTheme(selectedColor);
+
+        // Close color options
+        themeOptions.classList.remove("show");
+
+    });
+
+});
+
+
+// Close Palette When Clicking Outside
+
+document.addEventListener("click", function(event) {
+
+    if (
+        !event.target.closest(".theme-selector")
+    ) {
+
+        themeOptions.classList.remove("show");
+
+    }
+
+});
+
+
+// Load Previously Saved Theme
+
+const savedTheme = localStorage.getItem("chatbotTheme");
+
+applyTheme(savedTheme || "blue");
+
+
+// ============================================
+// END OF CHATBOT JAVASCRIPT
+// ============================================
